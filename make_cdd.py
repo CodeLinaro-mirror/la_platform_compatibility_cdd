@@ -23,7 +23,8 @@ import tidylib
 
 
 HEADERS_FOR_TOC = ['h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'h7']
-ANDROID_VERSION = "7.0, (N)"
+global ANDROID_VERSION
+ANDROID_VERSION = "10"
 TOC_PER_COL = 34
 
 def get_section_info(my_path):
@@ -60,10 +61,10 @@ def get_section_info(my_path):
   return section_info
 
 
-def get_soup(section_info):
+def get_soup(section_info, version):
   html_body_text = u'''<!DOCTYPE html>
 <head>
-<title>Android ''' + ANDROID_VERSION + ''' Compatibility Definition</title>
+<title>Android ''' + version + ''' Compatibility Definition</title>
 <link rel="stylesheet" type="text/css" href="source/android-cdd.css"/>
 <meta charset="utf-8" />
 </head>
@@ -179,6 +180,7 @@ def elim_space_before_punc(html):
 
 def main():
   # Read version and branch info and output file name.
+  global ANDROID_VERSION
   (ANDROID_VERSION, CURRENT_BRANCH, output_filename) = get_version_branch_and_output()
 
   # Scan current directory for source files and compile info for the toc..
@@ -192,7 +194,7 @@ def main():
                }
 
   # Generate the HTML for PDF
-  soup = get_soup(section_info)
+  soup = get_soup(section_info, ANDROID_VERSION)
   add_id_to_section_headers(soup)
   add_toc(soup)
   html = soup.prettify(formatter='html')
