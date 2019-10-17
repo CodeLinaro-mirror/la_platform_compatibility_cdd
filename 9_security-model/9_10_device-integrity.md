@@ -1,6 +1,6 @@
 ## 9.10\. Device Integrity
 
-The following requirements ensures there is transparancy to the status of the
+The following requirements ensure there is transparency to the status of the
 device integrity. Device implementations:
 
 *    [C-0-1] MUST correctly report through the System API method
@@ -34,21 +34,21 @@ sizes (RSA-2048).
 unless the user consents to attempt booting anyway, in which case the data from
 any non-verified storage blocks MUST not be used.
 *    [C-1-7] MUST NOT allow verified partitions on the device to be modified
-unless the user has explicitly unlocked the boot loader.
+unless the user has explicitly unlocked the bootloader.
 *    [C-SR] If there are multiple discrete chips in the device (e.g. radio,
 specialized image processor), the boot process of each of those chips is
 STRONGLY RECOMMENDED to verify every stage upon booting.
 *    [C-1-8] MUST use tamper-evident storage: for storing whether the
-bootloader is unlocked. Tamper-evident storage means that the boot loader can
+bootloader is unlocked. Tamper-evident storage means that the bootloader can
 detect if the storage has been tampered with from inside Android.
 *    [C-1-9] MUST prompt the user, while using the device, and
-require physical confirmation before allowing a transition from boot loader
-locked mode to boot loader unlocked mode.
+require physical confirmation before allowing a transition from bootloader
+locked mode to bootloader unlocked mode.
 *    [C-1-10] MUST implement rollback protection for partitions used by Android
 (e.g. boot, system partitions) and use tamper-evident storage for storing the
 metadata used for determining the minimum allowable OS version.
 *    [C-SR] Are STRONGLY RECOMMENDED to verify all privileged app APK files with
-a chain of trust rooted in `/system`, which is protected by Verified Boot.
+a chain of trust rooted in partitions protected by Verified Boot.
 *    [C-SR] Are STRONGLY RECOMMENDED to verify any executable artifacts loaded by
 a privileged app from outside its APK file (such as dynamically loaded code or
 compiled code) before executing them or STRONGLY RECOMMENDED not to execute them
@@ -65,7 +65,7 @@ requirements.
 The upstream Android Open Source Project provides a preferred implementation of
 this feature in the [`external/avb/`](
 http://android.googlesource.com/platform/external/avb/)
-repository, which can be integrated into the boot loader used for loading
+repository, which can be integrated into the bootloader used for loading
 Android.
 
 Device implementations:
@@ -79,8 +79,11 @@ API they:
 *    [C-3-1] MUST report `true` for the [`ConfirmationPrompt.isSupported()`](
 https://developer.android.com/reference/android/security/ConfirmationPrompt.html#isSupported%28android.content.Context%29)
 API.
-*    [C-3-2] MUST ensure that secure hardware takes full control of display in
-such a way that Android OS cannot block it without detection by the
-secure hardware.
-*    [C-3-3] MUST ensure that secure hardware takes full control of the touch
-screen.
+
+*    [C-3-2] MUST ensure that code running in the Android OS including its
+     kernel, malicious or otherwise, cannot generate a positive response without
+     user interaction.
+
+*    [C-3-3] MUST ensure that the user has been able to review and approve the
+     prompted message even in the event that the Android OS, including its kernel,
+     is compromised.
